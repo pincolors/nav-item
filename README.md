@@ -24,6 +24,14 @@ DB_TYPE=postgres
 DATABASE_URL=postgres:/…
 sslmode=require
 
+
+JWT_SECRET=709f6bf53cd3764b4cbc7ddae90c3293517e9165757059e7413c27d19f83505484d077d82174ecfb9cbab5ce3785
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=admin123
+DB_TYPE=sqlite
+DB_PATH=/app/data/nav.db
+PORT=3000
+
 Note:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
