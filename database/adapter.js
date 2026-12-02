@@ -16,10 +16,9 @@ class DatabaseAdapter {
     if (this.dbType === 'postgres') {
       // PostgreSQL 配置
       this.pool = new Pool({
-        connectionString: process.env.DATABASE_URL,
-       // ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
-        ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false }
-        });
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false }
+}); 
       console.log('✅ 使用 PostgreSQL 数据库');
       await this.initPostgresTables();
     } else {
