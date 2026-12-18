@@ -15,12 +15,18 @@
       item-key="id" 
       class="card-grid"
       filter=".no-drag"
+      :prevent-on-filter="false"
       :disabled="!isEditMode"
+      :delay="300"
+  :delay-on-touch-only="true"
+  :touch-start-threshold="8"
       @end="onDragEnd"
+      @start="onDragStart"
       ghost-class="ghost"
       :animation="200"
       :force-fallback="true"
-      :scroll="true"
+      :scroll="true"script
+      chosen-class="sortable-chosen"
     >
       <template #item="{ element }">
         <div class="card-wrapper">
@@ -170,6 +176,10 @@ watch(() => props.cards, (newVal) => {
 
 function onDragEnd() { emit('update:cards', localCards.value); }
 function handleClick(e) { if (props.isEditMode) e.preventDefault(); }
+// 再加手机震动反馈
+function onDragStart() {
+  if (navigator.vibrate) navigator.vibrate(30);
+}
 </script>
 
 <style scoped>
@@ -283,7 +293,11 @@ function handleClick(e) { if (props.isEditMode) e.preventDefault(); }
   box-sizing: border-box; 
   touch-action: pan-y;
 }
-
+/* 加长按反馈 */
+.sortable-chosen .card-item {
+  transform: scale(1.05);
+  box-shadow: 0 12px 28px rgba(0, 255, 157, 0.35);
+}
 /* 拖拽中样式 */
 .card-item.is-dragging {
   cursor: grabbing; 
@@ -624,7 +638,6 @@ function handleClick(e) { if (props.isEditMode) e.preventDefault(); }
 }
 
 </style>
-
 
 
 
