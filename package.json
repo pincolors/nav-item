@@ -1,15 +1,16 @@
 {
   "name": "nav-item-backend",
   "version": "1.0.0",
-  "author": "eooce",
+  "author": "pincolors",
   "description": "nav-item-backend",
-  "repository": "https://github.com/eooce/nav-item",
+  "repository": "https://github.com/pincolors/nav-item",
   "license": "MIT",
   "main": "app.js",
-  "scripts": {
-    "dev": "node app.js",
-    "start": "node app.js"
-  },
+ "scripts": {
+  "dev": "node app.js",
+  "start": "node app.js",
+  "build": "cd web && npm install --include=dev && npm run build"
+},
   "dependencies": {
     "bcrypt": "^5.1.1",
     "bcryptjs": "^3.0.2",
