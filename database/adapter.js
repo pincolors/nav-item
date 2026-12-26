@@ -445,5 +445,4 @@ for (const name of ['query', 'get', 'run']) {
   dbAdapter[name] = withCallback(dbAdapter[name]);
 }
 
-const dbAdapter = new DatabaseAdapter();
 module.exports = dbAdapter;
