@@ -1,5 +1,5 @@
 const express = require('express');
-const db = require('../db');
+const { db } = require('../db');
 const auth = require('./authMiddleware');
 const router = express.Router();
 
@@ -7,7 +7,7 @@ const router = express.Router();
 router.get('/', (req, res) => {
   const { page, pageSize } = req.query;
   if (!page && !pageSize) {
-    db.all('SELECT * FROM friends', [], (err, rows) => {
+    db.all('SELECT * FROM friend_links', [], (err, rows) => {
       if (err) return res.status(500).json({error: err.message});
       res.json(rows);
     });
@@ -15,9 +15,9 @@ router.get('/', (req, res) => {
     const pageNum = parseInt(page) || 1;
     const size = parseInt(pageSize) || 10;
     const offset = (pageNum - 1) * size;
-    db.get('SELECT COUNT(*) as total FROM friends', [], (err, countRow) => {
+    db.get('SELECT COUNT(*) as total FROM friend_links', [], (err, countRow) => {
       if (err) return res.status(500).json({error: err.message});
-      db.all('SELECT * FROM friends LIMIT ? OFFSET ?', [size, offset], (err, rows) => {
+      db.all('SELECT * FROM friend_links LIMIT ? OFFSET ?', [size, offset], (err, rows) => {
         if (err) return res.status(500).json({error: err.message});
         res.json({
           total: countRow.total,
@@ -32,7 +32,7 @@ router.get('/', (req, res) => {
 // 新增友链
 router.post('/', auth, (req, res) => {
   const { title, url, logo } = req.body;
-  db.run('INSERT INTO friends (title, url, logo) VALUES (?, ?, ?)', [title, url, logo], function(err) {
+  db.run('INSERT INTO friend_links (title, url, logo) VALUES (?, ?, ?)', [title, url, logo], function(err) {
     if (err) return res.status(500).json({error: err.message});
     res.json({ id: this.lastID });
   });
@@ -40,14 +40,14 @@ router.post('/', auth, (req, res) => {
 // 修改友链
 router.put('/:id', auth, (req, res) => {
   const { title, url, logo } = req.body;
-  db.run('UPDATE friends SET title=?, url=?, logo=? WHERE id=?', [title, url, logo, req.params.id], function(err) {
+  db.run('UPDATE friend_links SET title=?, url=?, logo=? WHERE id=?', [title, url, logo, req.params.id], function(err) {
     if (err) return res.status(500).json({error: err.message});
     res.json({ changed: this.changes });
   });
 });
 // 删除友链
 router.delete('/:id', auth, (req, res) => {
-  db.run('DELETE FROM friends WHERE id=?', [req.params.id], function(err) {
+  db.run('DELETE FROM friend_links WHERE id=?', [req.params.id], function(err) {
     if (err) return res.status(500).json({error: err.message});
     res.json({ deleted: this.changes });
   });
