@@ -428,6 +428,35 @@ convertToPostgresSQL(sql) {
   }
 }
 
+**失败原因：`package-lock.json` 和构建机解析出的依赖树对不上。** `npm ci` 要求两者严格一致，lock 文件里缺了 `encoding@0.1.14` 和 `iconv-lite@0.7.3`，所以直接退出，什么都没部署。
+
+**根因推测**（仅凭日志无法确定）：
+
+- `encoding` 通常是 `node-fetch@2` 的**可选 peer 依赖**，`iconv-lite` 是它带进来的。不同版本的 npm 对这类依赖要不要写进 lock 文件，处理可能不一致。所以很可能是你本地和构建机的 npm 版本不同。
+- 另一种可能是改过 `package.json`，但没有重新生成或提交 lock 文件。
+
+**先确认一下：**
+
+```bash
+npm -v                  # 对比构建机的 npm 版本
+npm ci                  # 本地能否复现
+npm explain encoding    # 谁引入了它
+git status              # lock 文件是否已提交
+```
+
+**修复方法：** 用和构建机相同的 npm 大版本重新生成 lock 文件（把 `11` 换成实际版本）：
+
+```bash
+npx npm@11 install
+npx npm@11 ci    # 验证通过后提交 package-lock.json
+```
+
+如果还是报同样的错，可以显式锁定它：`npm install --save-optional encoding@0.1.14`。
+
+临时绕过的办法是按报错提示，在 `prisma.config.ts` 的 service 部分把 `install` 设为 `npm install`。但这样每次部署装到的版本可能不一样，不建议长期使用。
+
+日志开头的 `deprecated` 警告和 "start script runs a development server" 那句都**不是**失败原因。如果修不好，把 `package.json` 和本地的 `npm -v` 发给我。
 // 导出单例
+
 const dbAdapter = new DatabaseAdapter();
 module.exports = dbAdapter;
