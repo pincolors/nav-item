@@ -229,8 +229,16 @@ const subMenuForm = ref({ id: null, name: '', order_num: 0 });
 const subMenus = ref([]);
 
 const localMenus = computed({
-  get: () => props.menus,
-  set: (value) => emit('update:menus', value)
+  get: () => Array.isArray(props.menus)
+    ? props.menus
+    : [],
+
+  set: (value) => {
+    emit(
+      'update:menus',
+      Array.isArray(value) ? value : []
+    );
+  }
 });
 
 const activeMenu = computed(() => props.menus.find(m => m.id === props.activeId));

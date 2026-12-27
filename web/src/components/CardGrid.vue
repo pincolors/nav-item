@@ -113,7 +113,9 @@ const props = defineProps({
 
 const emit = defineEmits(['update:cards', 'edit', 'delete', 'add']);
 
-const localCards = ref([...props.cards || []]);
+const localCards = ref(
+  Array.isArray(props.cards) ? [...props.cards] : []
+);
 const iconError = reactive({});
 
 // 防抖标志
@@ -169,9 +171,16 @@ const handleIconError = (e, item) => {
   }
 };
 
-watch(() => props.cards, (newVal) => { 
-  localCards.value = [...newVal || []];
-  newVal?.forEach(c => { if (iconError[c.id]) iconError[c.id] = false; });
+watch(() => props.cards, (newVal) => {
+  const safeCards = Array.isArray(newVal) ? newVal : [];
+
+  localCards.value = [...safeCards];
+
+  safeCards.forEach(c => {
+    if (iconError[c.id]) {
+      iconError[c.id] = false;
+    }
+  });
 }, { deep: true });
 
 function onDragEnd() { emit('update:cards', localCards.value); }

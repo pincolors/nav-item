@@ -617,12 +617,30 @@ const activeSubMenu = ref(null);
 const loadMenus = async () => {
   try {
     const res = await getMenus();
-    menus.value = res.data;
+
+    // 确保菜单数据一定是数组
+    const menuData = Array.isArray(res.data)
+      ? res.data
+      : [];
+
+    menus.value = menuData;
+
     if (menus.value.length && !activeMenu.value) {
       activeMenu.value = menus.value[0];
     }
+
+    // 当前菜单已不存在时，重置选中状态
+    if (
+      activeMenu.value &&
+      !menus.value.some(m => m.id === activeMenu.value.id)
+    ) {
+      activeMenu.value = menus.value[0] || null;
+      activeSubMenu.value = null;
+    }
+
   } catch (e) {
     console.error('加载菜单失败:', e);
+    menus.value = [];
   }
 };
 
