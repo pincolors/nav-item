@@ -7,7 +7,7 @@
   "license": "MIT",
   "main": "app.js",
  "scripts": {
-  "dev": "node app.js",
+  "dev": "node --watch app.js",
   "start": "node app.js",
   "build": "cd web && npm install --include=dev && npm run build"
 },
