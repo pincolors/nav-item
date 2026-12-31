@@ -6,11 +6,11 @@
   "repository": "https://github.com/pincolors/nav-item",
   "license": "MIT",
   "main": "app.js",
- "scripts": {
-  "dev": "node --watch app.js",
-  "start": "node app.js",
-  "build": "cd web && npm install --include=dev && npm run build"
-},
+  "scripts": {
+    "dev": "node --watch app.js",
+    "start": "node app.js",
+    "build": "cd web && npm install --include=dev && npm run build"
+  },
   "dependencies": {
     "bcrypt": "^5.1.1",
     "bcryptjs": "^3.0.2",
@@ -26,5 +26,8 @@
   },
   "engines": {
     "node": ">=14"
+  },
+  "devDependencies": {
+    "prisma": "^8.0.1"
   }
 }
